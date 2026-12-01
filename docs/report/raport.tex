@@ -175,7 +175,10 @@ CI/CD & GitHub Actions (2 joby, artefakty z raportami) \\
         ekranu do raportu;
   \item \texttt{tests/ui}, \texttt{tests/api}, \texttt{tests/nonfunctional} -- skrypty testowe;
   \item \texttt{perf/locustfile.py} -- profil obciążenia; \texttt{llm\_judge/} -- moduł oceny UI/UX;
-  \item \texttt{.github/workflows/tests.yml} -- pipeline CI.
+  \item \texttt{.github/workflows/tests.yml} -- pipeline CI;
+  \item \texttt{scripts/demo.ps1} -- demonstracja na żywo jednym poleceniem: uruchomienie Gitei,
+  4 testy Selenium w widocznej przeglądarce (TC-F04, TC-F07, TC-F08, TC-F10), raport HTML
+  oraz ocena jednego widoku przez LLM-as-a-Judge.
 \end{itemize}
 
 \subsection{Najważniejsze fragmenty implementacji}
