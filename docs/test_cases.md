@@ -428,7 +428,7 @@ Warunki końcowe: raport dostępności zapisany. **Wynik: niezaliczony – DEF-0
 | 4 | Wyślij `POST /user/login` cross-site | 403 (**faktycznie 303 – DEF-01, oznaczony jako xfail**) |
 | 5 | Anonimowo `GET` strony i surowego pliku repo prywatnego | 404 dla obu |
 
-Warunki końcowe: brak utworzonych zasobów.
+Warunki końcowe: brak utworzonych zasobów. **Wynik: niezaliczony – DEF-01** (krok 4; pozostałe 4 kontrole zaliczone; w automatyzacji oznaczony jako znany defekt, `xfail`).
 
 ### TC-NF05 – Kompatybilność przeglądarek
 | Pole | Wartość |
@@ -506,5 +506,5 @@ Pokrycie funkcji: 11/14 (79%); Must 7/7 (100%), Should 3/3 (100%), Could 1/3, Wo
 | TC-NF01 | Czas odpowiedzi pod obciążeniem | Wysoki | Test obciążeniowy | Systemowy | F04, F05, F10 | Locust | Zaliczony |
 | TC-NF02 | Czas ładowania stron | Średni | Pomiar Navigation Timing | Systemowy / UI | F02, F04, F05, F10 | Selenium | Zaliczony |
 | TC-NF03 | WCAG 2.1 AA | Średni | Lista kontrolna (axe) | Systemowy / UI | F01, F02, F04, F05 | Selenium + axe | **Niezaliczony (DEF-02, xfail)** |
-| TC-NF04 | Zabezpieczenia aplikacji | Wysoki | Lista kontrolna (ASVS) | Systemowy | F02, F07 | requests | Zaliczony (DEF-01 xfail) |
+| TC-NF04 | Zabezpieczenia aplikacji | Wysoki | Lista kontrolna (ASVS) | Systemowy | F02, F07 | requests | **Niezaliczony (DEF-01, xfail)** |
 | TC-NF05 | Kompatybilność przeglądarek | Średni | Test sparametryzowany | Systemowy / UI | F02, F03 | Selenium | Zaliczony |

@@ -7,7 +7,7 @@
 
 ## Podsumowanie
 
-| Grupa | Wykonania | Zaliczone | Niezaliczone | Oczekiwane niepowodzenie (xfail) | Czas [s] |
+| Grupa | Wykonania | Zaliczone | Niezaliczone – nowe | Niezaliczone – znany defekt (xfail) | Czas [s] |
 |---|---|---|---|---|---|
 | Testy dymne | 2 | 2 | 0 | 0 | 3,3 |
 | UI Selenium (TC-F01–F12) | 13 | 13 | 0 | 0 | 52,3 |
@@ -19,10 +19,14 @@ Wykonania > przypadków testowych, bo część przypadków jest sparametryzowana
 (TC-F02: 2 wartości brzegowe, TC-F14: 6 reguł tablicy decyzyjnej, TC-F17: 4 warianty tokena,
 TC-NF04: 5 kontroli, TC-NF05: 2 przeglądarki).
 
-Oba wykonania oznaczone jako *xfail* to potwierdzone defekty przedmiotu testów (DEF-01, DEF-02):
-przypadek testowy nie spełnia oczekiwanego rezultatu, a automat raportuje to jako znany defekt
-(`xfail(strict=True)`). Po naprawie defektu test zmieni wynik na *XPASS* i przebieg zakończy się
-niepowodzeniem, co sygnalizuje konieczność aktualizacji oczekiwań i retestu.
+Dwa wykonania są **niezaliczone** z powodu defektów przedmiotu testów (DEF-01, DEF-02); nie ma
+niezaliczeń niewyjaśnionych. Kolejność była następująca: przy pierwszym wykonaniu oba testy
+zakończyły się niepowodzeniem, analiza potwierdziła, że przyczyną jest defekt w Gitei (a nie w
+teście), defekty opisano w raportach o defektach DEF-01 i DEF-02, a dopiero potem w automatyzacji
+oznaczono je jako znane defekty (`xfail(strict=True)`). Dzięki temu kolejne przebiegi testowania
+regresji (w tym CI) raportują je jako znane, a nie jako nowe niepowodzenia. Po naprawie defektu
+test zmieni wynik na *XPASS*, przebieg zakończy się niepowodzeniem i będzie to sygnał do
+testowania potwierdzającego (retestu) oraz zdjęcia oznaczenia.
 
 ## Wyniki per przypadek testowy
 
@@ -47,8 +51,8 @@ niepowodzeniem, co sygnalizuje konieczność aktualizacji oczekiwań i retestu.
 | TC-F17 | Zaliczony (4/4) | 0,34 | |
 | TC-NF01 | Zaliczony | 32,00 | p95 zagregowane 32 ms (limit 500 ms), 19,0 żądań/s, 0% błędów |
 | TC-NF02 | Zaliczony | 4,17 | mediany 23–40 ms (limit 2000 ms) |
-| TC-NF03 | **Niezaliczony** (xfail) | 4,32 | DEF-02 – krytyczne naruszenia WCAG na 5/5 widokach (znany defekt) |
-| TC-NF04 | Zaliczony (4/4) + 1 xfail | 0,49 | DEF-01 – login CSRF (znany defekt) |
+| TC-NF03 | **Niezaliczony – znany defekt DEF-02** (xfail) | 4,32 | DEF-02 – krytyczne naruszenia WCAG na 5/5 widokach (znany defekt) |
+| TC-NF04 | **Niezaliczony – znany defekt DEF-01** (4/5 kontroli zaliczonych, 1 xfail) | 0,49 | DEF-01 – login CSRF (znany defekt) |
 | TC-NF05 | Zaliczony (2/2) | 8,25 | Chrome, Edge |
 
 ## Wydajność – TC-NF01 (Locust, 20 użytkowników, narastanie 5/s, 30 s)
