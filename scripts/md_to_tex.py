@@ -51,8 +51,7 @@ WIDTHS = {
         [0.08, 0.16, 0.11, 0.15, 0.11, 0.09, 0.16, 0.14],
     ("ID", "Tytuł", "Wykryty przez", "Ważność", "Priorytet", "Status"): [0.1, 0.41, 0.13, 0.11, 0.12, 0.13],
     ("ID", "Wynik", "Czas [s]", "Uwagi"): [0.12, 0.23, 0.09, 0.56],
-    ("Grupa", "Wykonania", "Zaliczone", "Niezaliczone – nowe", "Niezaliczone – znany defekt (xfail)",
-     "Czas [s]"): [0.25, 0.12, 0.12, 0.15, 0.24, 0.12],
+    ("Grupa", "Wykonania", "Zaliczone", "Niezaliczone", "Czas [s]"): [0.34, 0.14, 0.14, 0.24, 0.14],
 }
 SHORT_TABLE = 12  # rows; longer tables use longtable and may break across pages
 

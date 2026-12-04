@@ -26,9 +26,9 @@ SCREENSHOTS=all .venv/Scripts/pytest --html=reports/report.html --self-contained
 ```
 PowerShell sets the variables first: `$env:HEADLESS="0"; .venv\Scripts\pytest -m ui`.
 
-Defects of Gitea found by the campaign (DEF-01, DEF-02 – see `docs/defects.md`) were reported and
-then marked as `xfail(strict=True)`, so a complete run ends with `36 passed, 2 xfailed` (the two
-test cases are failed due to known defects; a fix shows up as XPASS).
+The two tests that fail because of Gitea defects DEF-01 and DEF-02 (see `docs/defects.md`) are
+marked as `xfail(strict=True)`, so a complete run ends with `36 passed, 2 xfailed`; once Gitea
+fixes a defect the test reports XPASS.
 
 ## Layout
 | Directory | Contents |
