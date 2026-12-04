@@ -19,7 +19,7 @@ Wykonania > przypadków testowych, bo część przypadków jest sparametryzowana
 (TC-F02: 2 wartości brzegowe, TC-F14: 6 reguł tablicy decyzyjnej, TC-F17: 4 warianty tokena,
 TC-NF04: 5 kontroli, TC-NF05: 2 przeglądarki).
 
-Oba niezaliczone wykonania wynikają z defektów Gitei DEF-01 i DEF-02 (zob. [defects.md](defects.md)).
+Oba niezaliczone wykonania wynikają z defektów Gitei DEF-01 i DEF-02 (zob. podrozdział [„Defekty i obserwacje”](defects.md)).
 Po ich zgłoszeniu oznaczono te testy w kodzie jako `xfail(strict=True)`, żeby nie blokowały CI.
 Gdy Gitea naprawi defekt, test zwróci *XPASS*, co jest sygnałem do retestu.
 
