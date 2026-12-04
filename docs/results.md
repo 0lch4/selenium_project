@@ -35,7 +35,7 @@ niepowodzeniem, co sygnalizuje konieczność aktualizacji oczekiwań i retestu.
 | TC-F05 | Zaliczony | 3,82 | |
 | TC-F06 | Zaliczony | 3,70 | |
 | TC-F07 | Zaliczony | 4,54 | |
-| TC-F08 | Zaliczony | 5,68 | wcześniej niestabilny – poprawiony w kodzie testu (StaleElementReference) |
+| TC-F08 | Zaliczony | 5,68 | wcześniej niestabilny – poprawiony w Page Object `IssuePage.toggle_status` (StaleElementReference) |
 | TC-F09 | Zaliczony | 5,00 | |
 | TC-F10 | Zaliczony | 5,13 | |
 | TC-F11 | Zaliczony | 3,91 | |

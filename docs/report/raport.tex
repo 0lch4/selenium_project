@@ -186,11 +186,11 @@ CI/CD & GitHub Actions (2 joby, artefakty z raportami) \\
 strony wykonywane przez Gitea po akcjach \texttt{fetch}:
 \begin{lstlisting}[language=Python]
 class BasePage:
-    def __init__(self, driver):
+    def __init__(self, driver: WebDriver):
         self.driver = driver
         self.wait = WebDriverWait(driver, config.DEFAULT_TIMEOUT,
                                   ignored_exceptions=(StaleElementReferenceException,))
-    def click(self, loc):
+    def click(self, loc: Locator) -> None:
         self.wait.until(EC.element_to_be_clickable(loc)).click()
     def error_text(self) -> str:
         return self.visible(self.FLASH_ERROR).text
@@ -224,7 +224,8 @@ ACCESS_TABLE = [("public", "owner", 200), ("public", "other", 200),
                 ("public", "anonymous", 200), ("private", "owner", 200),
                 ("private", "other", 404), ("private", "anonymous", 404)]
 
-@pytest.mark.parametrize("visibility, role, expected", ACCESS_TABLE)
+@pytest.mark.parametrize("visibility, role, expected", ACCESS_TABLE,
+                         ids=[f"{v}-{r}" for v, r, _ in ACCESS_TABLE])
 def test_repository_visibility_decision_table(user_api, fresh_user, visibility, role, expected):
     ...
 \end{lstlisting}
@@ -232,10 +233,10 @@ def test_repository_visibility_decision_table(user_api, fresh_user, visibility, 
 \textbf{Dostępność} -- wstrzyknięcie axe-core i asynchroniczne wywołanie w przeglądarce:
 \begin{lstlisting}[language=Python]
 driver.execute_script(AXE)
-violations = driver.execute_async_script(
+result = driver.execute_async_script(
     "const done = arguments[arguments.length - 1];"
-    "axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a','wcag2aa','wcag21aa']}})"
-    ".then(r => done(r.violations));")
+    "axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa']}})"
+    "   .then(r => done(r.violations)).catch(e => done({error: e.toString()}));")
 \end{lstlisting}
 
 \textbf{Wydajność} -- profil operacyjny w Locust i kryteria akceptacji w teście:

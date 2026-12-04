@@ -48,7 +48,7 @@ def inline(text: str) -> str:
 WIDTHS = {
     ("ID", "Funkcja", "Opis", "MoSCoW", "Uzasadnienie"): [0.07, 0.19, 0.34, 0.11, 0.29],
     ("ID", "Tytuł", "Priorytet", "Technika", "Poziom", "Funkcje", "Automatyzacja", "Wynik"):
-        [0.08, 0.18, 0.09, 0.15, 0.11, 0.11, 0.14, 0.14],
+        [0.08, 0.16, 0.11, 0.15, 0.11, 0.09, 0.16, 0.14],
     ("ID", "Tytuł", "Wykryty przez", "Ważność", "Priorytet", "Status"): [0.1, 0.41, 0.13, 0.11, 0.12, 0.13],
     ("ID", "Wynik", "Czas [s]", "Uwagi"): [0.12, 0.23, 0.09, 0.56],
     ("Grupa", "Wykonania", "Zaliczone", "Niezaliczone", "Oczekiwane niepowodzenie (xfail)", "Czas [s]"):
