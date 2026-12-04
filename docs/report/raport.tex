@@ -277,7 +277,7 @@ Actions (Ubuntu, Chrome). Zrzut ekranu stanu końcowego każdego testu UI zapisy
 \begin{figure}[H]\centering
 \includegraphics[width=0.85\linewidth]{github_actions_run.png}
 \caption{Przebieg GitHub Actions: oba joby zakończone statusem \emph{Success}; znane defekty
-DEF-01 i DEF-02 raportowane jako \texttt{xfail}.}
+DEF-01 i DEF-02 (testy niezaliczone, oznaczone jako \texttt{xfail}).}
 \end{figure}
 
 \begin{figure}[H]\centering
@@ -431,8 +431,11 @@ z obiektywnym testem TC-NF03 (axe-core) -- oba wskazują obszar dostępności ja
 \subsection{Podsumowanie}
 Zaprojektowano 22 przypadki testowe (17 funkcjonalnych, 5 niefunkcjonalnych) i wszystkie
 zautomatyzowano; 12 przypadków wykorzystuje Selenium WebDriver. Wykonano 38 testów
-(parametryzacja): 36 zaliczonych i 2 oczekiwane niepowodzenia (\texttt{xfail}) odpowiadające
-potwierdzonym defektom: TC-NF03 (DEF-02) i jedna kontrola TC-NF04 (DEF-01). Pełny przebieg trwa około 110~s, a pipeline CI uruchamia testy przy każdym pull requeście.
+(parametryzacja): 36 zaliczonych i 2 niezaliczone z powodu potwierdzonych defektów Gitei:
+TC-NF03 (DEF-02) i jedna kontrola TC-NF04 (DEF-01); niewyjaśnionych niepowodzeń nie było.
+Oba testy zakończyły się niepowodzeniem przy pierwszym wykonaniu; po analizie i sporządzeniu
+raportów o defektach oznaczono je w automatyzacji jako znane defekty (\texttt{xfail}), aby nie
+blokowały testowania regresji, a ich naprawa uruchomiła testowanie potwierdzające. Pełny przebieg trwa około 110~s, a pipeline CI uruchamia testy przy każdym pull requeście.
 
 \subsection{Pokrycie}
 \begin{itemize}
@@ -444,7 +447,8 @@ potwierdzonym defektom: TC-NF03 (DEF-02) i jedna kontrola TC-NF04 (DEF-01). Peł
 \end{itemize}
 
 \subsection{Ocena kryteriów wyjścia}
-Wszystkie przypadki zostały wykonane, wszystkie przypadki o priorytecie wysokim zaliczono.
+Wszystkie przypadki zostały wykonane; przypadki o priorytecie wysokim zaliczono, z wyjątkiem
+TC-NF04, dla którego zarejestrowano defekt DEF-01 (dopuszczone przez kryterium wyjścia).
 Wykryte defekty dotyczą dostępności (średnia ważność) i login CSRF (niska), więc nie ma otwartych
 defektów krytycznych w funkcjach \emph{Must}. Kryteria wyjścia uznano za spełnione, a defekty
 DEF-01 i DEF-02 zarejestrowano jako znane ryzyko do zgłoszenia twórcom Gitei.
