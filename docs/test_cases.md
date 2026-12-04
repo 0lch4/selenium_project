@@ -407,7 +407,7 @@ Warunki końcowe: wyniki w `reports/page_load.json`.
 | 3 | Zapisz podsumowanie do `reports/axe.json` | Plik zawiera id, wpływ i liczbę węzłów |
 | 4 | Sprawdź naruszenia o wpływie `critical` | Brak naruszeń krytycznych |
 
-Warunki końcowe: raport dostępności zapisany. **Wynik: niezaliczony – DEF-02** (w automatyzacji oznaczony jako znany defekt, `xfail`).
+Warunki końcowe: raport dostępności zapisany. **Wynik: niezaliczony – DEF-02** (w automatyzacji oznaczony `xfail`).
 
 ### TC-NF04 – Podstawowe zabezpieczenia aplikacji webowej
 | Pole | Wartość |
@@ -428,7 +428,7 @@ Warunki końcowe: raport dostępności zapisany. **Wynik: niezaliczony – DEF-0
 | 4 | Wyślij `POST /user/login` cross-site | 403 (**faktycznie 303 – DEF-01, oznaczony jako xfail**) |
 | 5 | Anonimowo `GET` strony i surowego pliku repo prywatnego | 404 dla obu |
 
-Warunki końcowe: brak utworzonych zasobów. **Wynik: niezaliczony – DEF-01** (krok 4; pozostałe 4 kontrole zaliczone; w automatyzacji oznaczony jako znany defekt, `xfail`).
+Warunki końcowe: brak utworzonych zasobów. **Wynik: niezaliczony – DEF-01** (krok 4; pozostałe 4 kontrole zaliczone; w automatyzacji oznaczony `xfail`).
 
 ### TC-NF05 – Kompatybilność przeglądarek
 | Pole | Wartość |
