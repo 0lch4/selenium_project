@@ -213,13 +213,13 @@ Warunki końcowe: PR scalony i zamknięty, `main` zawiera `feature.txt`.
 | Technika | Podział na klasy równoważności (repo pasujące / niepasujące do frazy) |
 | Typ testu | Funkcjonalny |
 | Poziom testu | Testowanie systemowe (UI, Selenium) |
-| Warunki wstępne / dane | Zalogowany użytkownik; repo `szukaj-<losowy>-app` oraz repo o niepasującej nazwie |
+| Warunki wstępne / dane | Zalogowany użytkownik; repo `search-<losowy>-app` oraz repo o niepasującej nazwie |
 | Powiązane funkcje | F10 |
 
 | # | Krok | Oczekiwany rezultat |
 |---|---|---|
 | 1 | Otwórz `/explore/repos` | Pole wyszukiwania i lista repozytoriów |
-| 2 | Wpisz frazę `szukaj-<losowy>`, Enter | URL zawiera `q=` |
+| 2 | Wpisz frazę `search-<losowy>`, Enter | URL zawiera `q=` |
 | 3 | Odczytaj wyniki | Repo pasujące jest na liście, repo niepasujące – nie |
 
 Warunki końcowe: brak zmian danych (oba repo usunięte po teście).

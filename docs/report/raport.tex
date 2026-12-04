@@ -250,10 +250,14 @@ class GiteaReader(HttpUser):
 
 \textbf{CI} -- ten sam skrypt uruchamia przedmiot testów lokalnie i w GitHub Actions:
 \begin{lstlisting}
-- name: Uruchom Gitea (przedmiot testów)
+- name: Start Gitea (test object)
   run: bash scripts/bootstrap.sh
-- run: pytest -m "not nonfunctional" --junitxml=reports/junit-functional.xml
-         --html=reports/functional.html --self-contained-html
+- run: pip install -r requirements.txt
+- name: Functional tests
+  run: >
+    pytest -m "not nonfunctional"
+    --junitxml=reports/junit-functional.xml
+    --html=reports/functional.html --self-contained-html
 \end{lstlisting}
 
 % ------------------------------------------------------------------ 6
