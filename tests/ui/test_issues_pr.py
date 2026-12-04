@@ -79,7 +79,7 @@ def test_create_and_merge_pull_request(logged_in, repo, user_api):
 @pytest.mark.tc("TC-F11")
 @pytest.mark.feature("F10")
 def test_search_repository_by_name(logged_in, user_api):
-    token = unique("szukaj")
+    token = unique("search")
     match = user_api.create_repo(f"{token}-app")
     other = user_api.create_repo()
     try:
