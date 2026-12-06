@@ -4,6 +4,17 @@ Test strategy and test campaign for [Gitea](https://about.gitea.com/) **28.3.0**
 (course *Software testing and quality*). The test report and test design documents in
 `docs/` are written in Polish for the course; code and tooling are in English.
 
+## Team
+| Name | Student ID | GitHub |
+|---|---|---|
+| Bartosz Olszewski | 294756 | [@0lch4](https://github.com/0lch4) |
+| Konrad Mauersberg | 263734 | [@hnr015](https://github.com/hnr015) |
+| Adam Ślusarski | 273144 | [@Afterello](https://github.com/Afterello) |
+| Maciej Ostojewski | 273190 | [@d3f1n173lycp7n3m0](https://github.com/d3f1n173lycp7n3m0) |
+| Aleksandra Czaińska | 273155 | [@czainska](https://github.com/czainska) |
+
+Course: Software testing and quality (PWr), instructor: dr inż. Michał Kucharzak.
+
 ## Requirements
 - Docker + Docker Compose (e.g. in WSL2)
 - Python 3.11+
